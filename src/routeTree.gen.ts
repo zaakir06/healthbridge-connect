@@ -11,7 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as PatientRouteImport } from './routes/patient'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as PatientIndexRouteImport } from './routes/patient.index'
+import { Route as PatientBookIdRouteImport } from './routes/patient.book.$id'
+import { Route as PatientDoctorsIndexRouteImport } from './routes/patient.doctors.index'
+import { Route as PatientDoctorsIdRouteImport } from './routes/patient.doctors.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,39 +28,103 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PatientRoute = PatientRouteImport.update({
+  id: '/patient',
+  path: '/patient',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PatientIndexRoute = PatientIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PatientRoute,
+} as any)
+const PatientBookIdRoute = PatientBookIdRouteImport.update({
+  id: '/book/$id',
+  path: '/book/$id',
+  getParentRoute: () => PatientRoute,
+} as any)
+const PatientDoctorsIndexRoute = PatientDoctorsIndexRouteImport.update({
+  id: '/doctors/',
+  path: '/doctors/',
+  getParentRoute: () => PatientRoute,
+} as any)
+const PatientDoctorsIdRoute = PatientDoctorsIdRouteImport.update({
+  id: '/doctors/$id',
+  path: '/doctors/$id',
+  getParentRoute: () => PatientRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/patient': typeof PatientRouteWithChildren
   '/register': typeof RegisterRoute
+  '/patient/': typeof PatientIndexRoute
+  '/patient/book/$id': typeof PatientBookIdRoute
+  '/patient/doctors/$id': typeof PatientDoctorsIdRoute
+  '/patient/doctors/': typeof PatientDoctorsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/patient': typeof PatientIndexRoute
+  '/patient/book/$id': typeof PatientBookIdRoute
+  '/patient/doctors/$id': typeof PatientDoctorsIdRoute
+  '/patient/doctors': typeof PatientDoctorsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/patient': typeof PatientRouteWithChildren
   '/register': typeof RegisterRoute
+  '/patient/': typeof PatientIndexRoute
+  '/patient/book/$id': typeof PatientBookIdRoute
+  '/patient/doctors/$id': typeof PatientDoctorsIdRoute
+  '/patient/doctors/': typeof PatientDoctorsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/register'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/patient'
+    | '/register'
+    | '/patient/'
+    | '/patient/book/$id'
+    | '/patient/doctors/$id'
+    | '/patient/doctors/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/register'
-  id: '__root__' | '/' | '/login' | '/register'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/patient'
+    | '/patient/book/$id'
+    | '/patient/doctors/$id'
+    | '/patient/doctors'
+  id:
+    | '__root__'
+    | '/'
+    | '/login'
+    | '/patient'
+    | '/register'
+    | '/patient/'
+    | '/patient/book/$id'
+    | '/patient/doctors/$id'
+    | '/patient/doctors/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
+  PatientRoute: typeof PatientRouteWithChildren
   RegisterRoute: typeof RegisterRoute
 }
 
@@ -75,6 +144,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/patient': {
+      id: '/patient'
+      path: '/patient'
+      fullPath: '/patient'
+      preLoaderRoute: typeof PatientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
@@ -82,12 +158,58 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/patient/': {
+      id: '/patient/'
+      path: '/'
+      fullPath: '/patient/'
+      preLoaderRoute: typeof PatientIndexRouteImport
+      parentRoute: typeof PatientRoute
+    }
+    '/patient/book/$id': {
+      id: '/patient/book/$id'
+      path: '/book/$id'
+      fullPath: '/patient/book/$id'
+      preLoaderRoute: typeof PatientBookIdRouteImport
+      parentRoute: typeof PatientRoute
+    }
+    '/patient/doctors/': {
+      id: '/patient/doctors/'
+      path: '/doctors'
+      fullPath: '/patient/doctors/'
+      preLoaderRoute: typeof PatientDoctorsIndexRouteImport
+      parentRoute: typeof PatientRoute
+    }
+    '/patient/doctors/$id': {
+      id: '/patient/doctors/$id'
+      path: '/doctors/$id'
+      fullPath: '/patient/doctors/$id'
+      preLoaderRoute: typeof PatientDoctorsIdRouteImport
+      parentRoute: typeof PatientRoute
+    }
   }
 }
+
+interface PatientRouteChildren {
+  PatientIndexRoute: typeof PatientIndexRoute
+  PatientBookIdRoute: typeof PatientBookIdRoute
+  PatientDoctorsIdRoute: typeof PatientDoctorsIdRoute
+  PatientDoctorsIndexRoute: typeof PatientDoctorsIndexRoute
+}
+
+const PatientRouteChildren: PatientRouteChildren = {
+  PatientIndexRoute: PatientIndexRoute,
+  PatientBookIdRoute: PatientBookIdRoute,
+  PatientDoctorsIdRoute: PatientDoctorsIdRoute,
+  PatientDoctorsIndexRoute: PatientDoctorsIndexRoute,
+}
+
+const PatientRouteWithChildren =
+  PatientRoute._addFileChildren(PatientRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
+  PatientRoute: PatientRouteWithChildren,
   RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
