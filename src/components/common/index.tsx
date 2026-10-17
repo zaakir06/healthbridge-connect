@@ -110,7 +110,7 @@ export function SampleDataNotice() {
   );
 }
 
-export function DoctorCard({ doctor, basePath = "/patient/doctors" }: { doctor: Doctor; basePath?: "/patient/doctors" }) {
+export function DoctorCard({ doctor }: { doctor: Doctor }) {
   return (
     <div className="group flex flex-col rounded-2xl border bg-card p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
       <div className="flex items-start gap-4">
@@ -135,7 +135,7 @@ export function DoctorCard({ doctor, basePath = "/patient/doctors" }: { doctor: 
           <p className="font-semibold">${doctor.fee}</p>
         </div>
         <Button asChild size="sm">
-          <Link to={`${basePath}/$id`} params={{ id: doctor.id }}>View profile</Link>
+          <Link to="/patient/doctors/$id" params={{ id: doctor.id }}>View profile</Link>
         </Button>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { Link, Outlet, useRouterState, type LinkProps } from "@tanstack/react-router";
 import type { ComponentType } from "react";
 import { Bell, LogOut, Search } from "lucide-react";
 import {
@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Avatar, SampleDataNotice } from "@/components/common";
 import { Logo } from "@/components/site/SiteChrome";
 
-export interface NavItem { title: string; url: string; icon: ComponentType<{ className?: string }>; exact?: boolean }
+export interface NavItem { title: string; url: NonNullable<LinkProps["to"]>; icon: ComponentType<{ className?: string }>; exact?: boolean }
 
 interface Props { role: "Patient" | "Doctor" | "Admin"; items: NavItem[]; user: { name: string; initials: string } }
 
