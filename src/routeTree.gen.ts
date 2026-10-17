@@ -14,6 +14,10 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PatientRouteImport } from './routes/patient'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as PatientIndexRouteImport } from './routes/patient.index'
+import { Route as PatientAppointmentsRouteImport } from './routes/patient.appointments'
+import { Route as PatientNotificationsRouteImport } from './routes/patient.notifications'
+import { Route as PatientPrescriptionsRouteImport } from './routes/patient.prescriptions'
+import { Route as PatientSettingsRouteImport } from './routes/patient.settings'
 import { Route as PatientBookIdRouteImport } from './routes/patient.book.$id'
 import { Route as PatientDoctorsIndexRouteImport } from './routes/patient.doctors.index'
 import { Route as PatientDoctorsIdRouteImport } from './routes/patient.doctors.$id'
@@ -43,6 +47,26 @@ const PatientIndexRoute = PatientIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PatientRoute,
 } as any)
+const PatientAppointmentsRoute = PatientAppointmentsRouteImport.update({
+  id: '/appointments',
+  path: '/appointments',
+  getParentRoute: () => PatientRoute,
+} as any)
+const PatientNotificationsRoute = PatientNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => PatientRoute,
+} as any)
+const PatientPrescriptionsRoute = PatientPrescriptionsRouteImport.update({
+  id: '/prescriptions',
+  path: '/prescriptions',
+  getParentRoute: () => PatientRoute,
+} as any)
+const PatientSettingsRoute = PatientSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => PatientRoute,
+} as any)
 const PatientBookIdRoute = PatientBookIdRouteImport.update({
   id: '/book/$id',
   path: '/book/$id',
@@ -64,6 +88,10 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/patient': typeof PatientRouteWithChildren
   '/register': typeof RegisterRoute
+  '/patient/appointments': typeof PatientAppointmentsRoute
+  '/patient/notifications': typeof PatientNotificationsRoute
+  '/patient/prescriptions': typeof PatientPrescriptionsRoute
+  '/patient/settings': typeof PatientSettingsRoute
   '/patient/': typeof PatientIndexRoute
   '/patient/book/$id': typeof PatientBookIdRoute
   '/patient/doctors/$id': typeof PatientDoctorsIdRoute
@@ -73,6 +101,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/patient/appointments': typeof PatientAppointmentsRoute
+  '/patient/notifications': typeof PatientNotificationsRoute
+  '/patient/prescriptions': typeof PatientPrescriptionsRoute
+  '/patient/settings': typeof PatientSettingsRoute
   '/patient': typeof PatientIndexRoute
   '/patient/book/$id': typeof PatientBookIdRoute
   '/patient/doctors/$id': typeof PatientDoctorsIdRoute
@@ -84,6 +116,10 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/patient': typeof PatientRouteWithChildren
   '/register': typeof RegisterRoute
+  '/patient/appointments': typeof PatientAppointmentsRoute
+  '/patient/notifications': typeof PatientNotificationsRoute
+  '/patient/prescriptions': typeof PatientPrescriptionsRoute
+  '/patient/settings': typeof PatientSettingsRoute
   '/patient/': typeof PatientIndexRoute
   '/patient/book/$id': typeof PatientBookIdRoute
   '/patient/doctors/$id': typeof PatientDoctorsIdRoute
@@ -96,6 +132,10 @@ export interface FileRouteTypes {
     | '/login'
     | '/patient'
     | '/register'
+    | '/patient/appointments'
+    | '/patient/notifications'
+    | '/patient/prescriptions'
+    | '/patient/settings'
     | '/patient/'
     | '/patient/book/$id'
     | '/patient/doctors/$id'
@@ -105,6 +145,10 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/register'
+    | '/patient/appointments'
+    | '/patient/notifications'
+    | '/patient/prescriptions'
+    | '/patient/settings'
     | '/patient'
     | '/patient/book/$id'
     | '/patient/doctors/$id'
@@ -115,6 +159,10 @@ export interface FileRouteTypes {
     | '/login'
     | '/patient'
     | '/register'
+    | '/patient/appointments'
+    | '/patient/notifications'
+    | '/patient/prescriptions'
+    | '/patient/settings'
     | '/patient/'
     | '/patient/book/$id'
     | '/patient/doctors/$id'
@@ -165,6 +213,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PatientIndexRouteImport
       parentRoute: typeof PatientRoute
     }
+    '/patient/appointments': {
+      id: '/patient/appointments'
+      path: '/appointments'
+      fullPath: '/patient/appointments'
+      preLoaderRoute: typeof PatientAppointmentsRouteImport
+      parentRoute: typeof PatientRoute
+    }
+    '/patient/notifications': {
+      id: '/patient/notifications'
+      path: '/notifications'
+      fullPath: '/patient/notifications'
+      preLoaderRoute: typeof PatientNotificationsRouteImport
+      parentRoute: typeof PatientRoute
+    }
+    '/patient/prescriptions': {
+      id: '/patient/prescriptions'
+      path: '/prescriptions'
+      fullPath: '/patient/prescriptions'
+      preLoaderRoute: typeof PatientPrescriptionsRouteImport
+      parentRoute: typeof PatientRoute
+    }
+    '/patient/settings': {
+      id: '/patient/settings'
+      path: '/settings'
+      fullPath: '/patient/settings'
+      preLoaderRoute: typeof PatientSettingsRouteImport
+      parentRoute: typeof PatientRoute
+    }
     '/patient/book/$id': {
       id: '/patient/book/$id'
       path: '/book/$id'
@@ -190,6 +266,10 @@ declare module '@tanstack/react-router' {
 }
 
 interface PatientRouteChildren {
+  PatientAppointmentsRoute: typeof PatientAppointmentsRoute
+  PatientNotificationsRoute: typeof PatientNotificationsRoute
+  PatientPrescriptionsRoute: typeof PatientPrescriptionsRoute
+  PatientSettingsRoute: typeof PatientSettingsRoute
   PatientIndexRoute: typeof PatientIndexRoute
   PatientBookIdRoute: typeof PatientBookIdRoute
   PatientDoctorsIdRoute: typeof PatientDoctorsIdRoute
@@ -197,6 +277,10 @@ interface PatientRouteChildren {
 }
 
 const PatientRouteChildren: PatientRouteChildren = {
+  PatientAppointmentsRoute: PatientAppointmentsRoute,
+  PatientNotificationsRoute: PatientNotificationsRoute,
+  PatientPrescriptionsRoute: PatientPrescriptionsRoute,
+  PatientSettingsRoute: PatientSettingsRoute,
   PatientIndexRoute: PatientIndexRoute,
   PatientBookIdRoute: PatientBookIdRoute,
   PatientDoctorsIdRoute: PatientDoctorsIdRoute,
