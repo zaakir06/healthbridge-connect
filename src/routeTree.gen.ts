@@ -10,14 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DoctorRouteImport } from './routes/doctor'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PatientRouteImport } from './routes/patient'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as DoctorIndexRouteImport } from './routes/doctor.index'
+import { Route as DoctorAvailabilityRouteImport } from './routes/doctor.availability'
+import { Route as DoctorPrescriptionsRouteImport } from './routes/doctor.prescriptions'
+import { Route as DoctorProfileRouteImport } from './routes/doctor.profile'
 import { Route as PatientIndexRouteImport } from './routes/patient.index'
 import { Route as PatientAppointmentsRouteImport } from './routes/patient.appointments'
 import { Route as PatientNotificationsRouteImport } from './routes/patient.notifications'
 import { Route as PatientPrescriptionsRouteImport } from './routes/patient.prescriptions'
 import { Route as PatientSettingsRouteImport } from './routes/patient.settings'
+import { Route as DoctorAppointmentsIndexRouteImport } from './routes/doctor.appointments.index'
+import { Route as DoctorAppointmentsIdRouteImport } from './routes/doctor.appointments.$id'
 import { Route as PatientBookIdRouteImport } from './routes/patient.book.$id'
 import { Route as PatientDoctorsIndexRouteImport } from './routes/patient.doctors.index'
 import { Route as PatientDoctorsIdRouteImport } from './routes/patient.doctors.$id'
@@ -25,6 +32,11 @@ import { Route as PatientDoctorsIdRouteImport } from './routes/patient.doctors.$
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorRoute = DoctorRouteImport.update({
+  id: '/doctor',
+  path: '/doctor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -41,6 +53,26 @@ const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorIndexRoute = DoctorIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DoctorRoute,
+} as any)
+const DoctorAvailabilityRoute = DoctorAvailabilityRouteImport.update({
+  id: '/availability',
+  path: '/availability',
+  getParentRoute: () => DoctorRoute,
+} as any)
+const DoctorPrescriptionsRoute = DoctorPrescriptionsRouteImport.update({
+  id: '/prescriptions',
+  path: '/prescriptions',
+  getParentRoute: () => DoctorRoute,
+} as any)
+const DoctorProfileRoute = DoctorProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => DoctorRoute,
 } as any)
 const PatientIndexRoute = PatientIndexRouteImport.update({
   id: '/',
@@ -67,6 +99,16 @@ const PatientSettingsRoute = PatientSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => PatientRoute,
 } as any)
+const DoctorAppointmentsIndexRoute = DoctorAppointmentsIndexRouteImport.update({
+  id: '/appointments/',
+  path: '/appointments/',
+  getParentRoute: () => DoctorRoute,
+} as any)
+const DoctorAppointmentsIdRoute = DoctorAppointmentsIdRouteImport.update({
+  id: '/appointments/$id',
+  path: '/appointments/$id',
+  getParentRoute: () => DoctorRoute,
+} as any)
 const PatientBookIdRoute = PatientBookIdRouteImport.update({
   id: '/book/$id',
   path: '/book/$id',
@@ -85,92 +127,133 @@ const PatientDoctorsIdRoute = PatientDoctorsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/doctor': typeof DoctorRouteWithChildren
   '/login': typeof LoginRoute
   '/patient': typeof PatientRouteWithChildren
   '/register': typeof RegisterRoute
+  '/doctor/availability': typeof DoctorAvailabilityRoute
+  '/doctor/prescriptions': typeof DoctorPrescriptionsRoute
+  '/doctor/profile': typeof DoctorProfileRoute
   '/patient/appointments': typeof PatientAppointmentsRoute
   '/patient/notifications': typeof PatientNotificationsRoute
   '/patient/prescriptions': typeof PatientPrescriptionsRoute
   '/patient/settings': typeof PatientSettingsRoute
+  '/doctor/': typeof DoctorIndexRoute
   '/patient/': typeof PatientIndexRoute
+  '/doctor/appointments/$id': typeof DoctorAppointmentsIdRoute
   '/patient/book/$id': typeof PatientBookIdRoute
   '/patient/doctors/$id': typeof PatientDoctorsIdRoute
+  '/doctor/appointments/': typeof DoctorAppointmentsIndexRoute
   '/patient/doctors/': typeof PatientDoctorsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/doctor/availability': typeof DoctorAvailabilityRoute
+  '/doctor/prescriptions': typeof DoctorPrescriptionsRoute
+  '/doctor/profile': typeof DoctorProfileRoute
   '/patient/appointments': typeof PatientAppointmentsRoute
   '/patient/notifications': typeof PatientNotificationsRoute
   '/patient/prescriptions': typeof PatientPrescriptionsRoute
   '/patient/settings': typeof PatientSettingsRoute
+  '/doctor': typeof DoctorIndexRoute
   '/patient': typeof PatientIndexRoute
+  '/doctor/appointments/$id': typeof DoctorAppointmentsIdRoute
   '/patient/book/$id': typeof PatientBookIdRoute
   '/patient/doctors/$id': typeof PatientDoctorsIdRoute
+  '/doctor/appointments': typeof DoctorAppointmentsIndexRoute
   '/patient/doctors': typeof PatientDoctorsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/doctor': typeof DoctorRouteWithChildren
   '/login': typeof LoginRoute
   '/patient': typeof PatientRouteWithChildren
   '/register': typeof RegisterRoute
+  '/doctor/availability': typeof DoctorAvailabilityRoute
+  '/doctor/prescriptions': typeof DoctorPrescriptionsRoute
+  '/doctor/profile': typeof DoctorProfileRoute
   '/patient/appointments': typeof PatientAppointmentsRoute
   '/patient/notifications': typeof PatientNotificationsRoute
   '/patient/prescriptions': typeof PatientPrescriptionsRoute
   '/patient/settings': typeof PatientSettingsRoute
+  '/doctor/': typeof DoctorIndexRoute
   '/patient/': typeof PatientIndexRoute
+  '/doctor/appointments/$id': typeof DoctorAppointmentsIdRoute
   '/patient/book/$id': typeof PatientBookIdRoute
   '/patient/doctors/$id': typeof PatientDoctorsIdRoute
+  '/doctor/appointments/': typeof DoctorAppointmentsIndexRoute
   '/patient/doctors/': typeof PatientDoctorsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/doctor'
     | '/login'
     | '/patient'
     | '/register'
+    | '/doctor/availability'
+    | '/doctor/prescriptions'
+    | '/doctor/profile'
     | '/patient/appointments'
     | '/patient/notifications'
     | '/patient/prescriptions'
     | '/patient/settings'
+    | '/doctor/'
     | '/patient/'
+    | '/doctor/appointments/$id'
     | '/patient/book/$id'
     | '/patient/doctors/$id'
+    | '/doctor/appointments/'
     | '/patient/doctors/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
     | '/register'
+    | '/doctor/availability'
+    | '/doctor/prescriptions'
+    | '/doctor/profile'
     | '/patient/appointments'
     | '/patient/notifications'
     | '/patient/prescriptions'
     | '/patient/settings'
+    | '/doctor'
     | '/patient'
+    | '/doctor/appointments/$id'
     | '/patient/book/$id'
     | '/patient/doctors/$id'
+    | '/doctor/appointments'
     | '/patient/doctors'
   id:
     | '__root__'
     | '/'
+    | '/doctor'
     | '/login'
     | '/patient'
     | '/register'
+    | '/doctor/availability'
+    | '/doctor/prescriptions'
+    | '/doctor/profile'
     | '/patient/appointments'
     | '/patient/notifications'
     | '/patient/prescriptions'
     | '/patient/settings'
+    | '/doctor/'
     | '/patient/'
+    | '/doctor/appointments/$id'
     | '/patient/book/$id'
     | '/patient/doctors/$id'
+    | '/doctor/appointments/'
     | '/patient/doctors/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DoctorRoute: typeof DoctorRouteWithChildren
   LoginRoute: typeof LoginRoute
   PatientRoute: typeof PatientRouteWithChildren
   RegisterRoute: typeof RegisterRoute
@@ -183,6 +266,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctor': {
+      id: '/doctor'
+      path: '/doctor'
+      fullPath: '/doctor'
+      preLoaderRoute: typeof DoctorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -205,6 +295,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/doctor/': {
+      id: '/doctor/'
+      path: '/'
+      fullPath: '/doctor/'
+      preLoaderRoute: typeof DoctorIndexRouteImport
+      parentRoute: typeof DoctorRoute
+    }
+    '/doctor/availability': {
+      id: '/doctor/availability'
+      path: '/availability'
+      fullPath: '/doctor/availability'
+      preLoaderRoute: typeof DoctorAvailabilityRouteImport
+      parentRoute: typeof DoctorRoute
+    }
+    '/doctor/prescriptions': {
+      id: '/doctor/prescriptions'
+      path: '/prescriptions'
+      fullPath: '/doctor/prescriptions'
+      preLoaderRoute: typeof DoctorPrescriptionsRouteImport
+      parentRoute: typeof DoctorRoute
+    }
+    '/doctor/profile': {
+      id: '/doctor/profile'
+      path: '/profile'
+      fullPath: '/doctor/profile'
+      preLoaderRoute: typeof DoctorProfileRouteImport
+      parentRoute: typeof DoctorRoute
     }
     '/patient/': {
       id: '/patient/'
@@ -241,6 +359,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PatientSettingsRouteImport
       parentRoute: typeof PatientRoute
     }
+    '/doctor/appointments/': {
+      id: '/doctor/appointments/'
+      path: '/appointments'
+      fullPath: '/doctor/appointments/'
+      preLoaderRoute: typeof DoctorAppointmentsIndexRouteImport
+      parentRoute: typeof DoctorRoute
+    }
+    '/doctor/appointments/$id': {
+      id: '/doctor/appointments/$id'
+      path: '/appointments/$id'
+      fullPath: '/doctor/appointments/$id'
+      preLoaderRoute: typeof DoctorAppointmentsIdRouteImport
+      parentRoute: typeof DoctorRoute
+    }
     '/patient/book/$id': {
       id: '/patient/book/$id'
       path: '/book/$id'
@@ -264,6 +396,27 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface DoctorRouteChildren {
+  DoctorAvailabilityRoute: typeof DoctorAvailabilityRoute
+  DoctorPrescriptionsRoute: typeof DoctorPrescriptionsRoute
+  DoctorProfileRoute: typeof DoctorProfileRoute
+  DoctorIndexRoute: typeof DoctorIndexRoute
+  DoctorAppointmentsIdRoute: typeof DoctorAppointmentsIdRoute
+  DoctorAppointmentsIndexRoute: typeof DoctorAppointmentsIndexRoute
+}
+
+const DoctorRouteChildren: DoctorRouteChildren = {
+  DoctorAvailabilityRoute: DoctorAvailabilityRoute,
+  DoctorPrescriptionsRoute: DoctorPrescriptionsRoute,
+  DoctorProfileRoute: DoctorProfileRoute,
+  DoctorIndexRoute: DoctorIndexRoute,
+  DoctorAppointmentsIdRoute: DoctorAppointmentsIdRoute,
+  DoctorAppointmentsIndexRoute: DoctorAppointmentsIndexRoute,
+}
+
+const DoctorRouteWithChildren =
+  DoctorRoute._addFileChildren(DoctorRouteChildren)
 
 interface PatientRouteChildren {
   PatientAppointmentsRoute: typeof PatientAppointmentsRoute
@@ -292,6 +445,7 @@ const PatientRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DoctorRoute: DoctorRouteWithChildren,
   LoginRoute: LoginRoute,
   PatientRoute: PatientRouteWithChildren,
   RegisterRoute: RegisterRoute,
